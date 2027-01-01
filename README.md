@@ -1,0 +1,235 @@
+# Genuary 2027
+
+William Wong's artworks for [Genuary](https://genuary.art/) 2027, a month of creative coding with one theme for each day of January.
+
+- **Website:** https://playablestories.github.io/genuary-2027/
+- **Official Genuary website:** https://genuary.art/
+- **Official themes:** https://genuary.art/themes
+
+## Add and publish a day
+
+These steps use day 1. You only touch that day's folder and its entry in `data/entries.json`.
+
+1. Start the preview with `node scripts/serve.mjs`.
+2. Copy the example into the day's folder, or write your own `sketch.js`:
+   ```sh
+   cp templates/entry/sketch.js days/01/sketch.js
+   ```
+3. Open http://localhost:8027/genuary-2027/days/01/?preview and refresh as you work. `?preview` shows work that isn't published yet.
+4. Put images, sounds and other files in `days/01/assets/`.
+5. Save a square thumbnail as `days/01/thumbnail.png` ([how](#thumbnails)).
+6. Fill in the day's entry in `data/entries.json` and set its `status` to `published`.
+7. Commit and push to `main`. The homepage, the day's page and the table below update themselves.
+
+Use the `in-progress` status to mark a day you have started. The public page then says "Work in progress". Anyone who adds `?preview` to the address can see unfinished work, and the code is public too.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 14.16 or later. There is nothing to install.
+
+```sh
+git clone https://github.com/PlayableStories/genuary-2027.git
+cd genuary-2027
+git config core.hooksPath .githooks   # once per clone
+node scripts/serve.mjs
+```
+
+Then open http://localhost:8027/genuary-2027/. The preview rebuilds pages when you save `entries.json`.
+
+`node scripts/build.mjs` builds once and reports mistakes such as a missing thumbnail. The commit hook runs it for you, and GitHub runs it again before deploying. Don't edit any `index.html` by hand, because the build replaces it.
+
+## Structure
+
+```
+index.html              Homepage (generated)
+data/entries.json       Themes, credits and details for every day
+data/site.json          Site title, introduction and addresses
+days/01/ to days/31/
+  index.html            The day's page (generated)
+  sketch.js             The artwork
+  style.css             Styles for this day only
+  assets/               Files for this day only
+templates/entry/        Working example to copy from
+assets/                 Shared interface styles and scripts
+scripts/build.mjs       Generates the pages and the table below
+scripts/serve.mjs       Local preview
+```
+
+## Entry details
+
+Every entry has `day`, `date`, `theme`, `credit`, `themeUrl`, `title`, `description`, `technologies`, `thumbnail`, `status` and `interactive`. The build also understands these optional fields:
+
+- `statement`: artist's statement. Use a list of strings for several paragraphs.
+- `instructions`: how to interact with the work.
+- `thumbnailAlt`: describes the thumbnail for people who can't see it.
+- `seed`: a number that fixes the first version visitors see.
+- `controls`: limits the buttons shown. Choose from `playpause`, `restart`, `save`, `fullscreen` and `hide-ui`. Without it, every button the work supports appears. Use `[]` for none.
+- `display`: how the work is shown.
+
+```json
+"display": {
+  "type": "module",
+  "aspectRatio": "16 / 9",
+  "background": "#000000",
+  "fit": "contained"
+}
+```
+
+`fit` can also be `full-bleed`, which fills the window and ignores the aspect ratio. `type` is one of:
+
+- `module` (default): loads `sketch.js`.
+- `iframe`: loads a complete page of your own, `artwork.html`. Add `"allow": "microphone"` or similar if it needs permissions. Play/pause and Save PNG aren't available.
+- `media`: shows images or videos, for work made away from the screen:
+  ```json
+  "display": {
+    "type": "media",
+    "media": [
+      { "type": "image", "src": "assets/photo.jpg", "alt": "Describe the photo" },
+      { "type": "video", "src": "assets/film.mp4", "alt": "Describe the video" }
+    ]
+  }
+  ```
+
+## Writing a sketch
+
+`sketch.js` exports one function. It can be `async`. It receives:
+
+- `container`, `width`, `height`, `pixelRatio`: where to draw, and its size.
+- `seed`, `random()`, `createRandom(seed)`: repeatable random numbers. Regenerate puts the seed in the page address, so a version can be shared.
+- `reducedMotion`: true if the visitor asked for less motion. Works with play and pause start paused for them.
+- `signal`: pass it to `addEventListener` and the listener is removed for you.
+- `announce(text)`: tells screen reader users about a change.
+
+It returns an object with any of these. A button only appears if its function exists:
+
+- `play()` and `pause()`: Play/Pause.
+- `snapshot()`: Save PNG. Return a canvas or an image `Blob`.
+- `resize({ width, height, pixelRatio })`: called when the space changes.
+- `destroy()`: stop loops and free resources. Called before a restart.
+
+Start audio only from a click, tap or key press, as the example does.
+
+### p5.js
+
+Use p5's instance mode and load it inside the sketch, so only that day downloads it:
+
+```js
+import p5 from 'https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.esm.min.js';
+
+export default function create({ container, width, height, seed }) {
+  const sketch = new p5((p) => {
+    p.setup = () => {
+      p.createCanvas(width, height);
+      p.randomSeed(seed);
+      p.noiseSeed(seed);
+    };
+    p.draw = () => {
+      p.background(255);
+      p.circle(p.mouseX, p.mouseY, 80);
+    };
+  }, container);
+
+  return {
+    play: () => sketch.loop(),
+    pause: () => sketch.noLoop(),
+    resize: (size) => sketch.resizeCanvas(size.width, size.height),
+    snapshot: () => container.querySelector('canvas'),
+    destroy: () => sketch.remove(),
+  };
+}
+```
+
+In some browser languages, including UK English, p5 2.4.0 logs two 404 errors while looking for translated error messages. They don't affect the sketch.
+
+### Three.js
+
+```js
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js';
+
+export default function create({ container, width, height, pixelRatio }) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.z = 4;
+  const geometry = new THREE.BoxGeometry();
+  const material = new THREE.MeshNormalMaterial();
+  const cube = new THREE.Mesh(geometry, material);
+  scene.add(cube);
+  container.append(renderer.domElement);
+
+  const draw = () => renderer.render(scene, camera);
+  const tick = () => { cube.rotation.y += 0.01; draw(); };
+  const resize = (size) => {
+    renderer.setPixelRatio(size.pixelRatio);
+    renderer.setSize(size.width, size.height);
+    camera.aspect = size.width / size.height;
+    camera.updateProjectionMatrix();
+    draw();
+  };
+  resize({ width, height, pixelRatio });
+  const play = () => renderer.setAnimationLoop(tick);
+  const pause = () => renderer.setAnimationLoop(null);
+  play();
+
+  return {
+    play, pause, resize,
+    snapshot: () => { draw(); return renderer.domElement; },
+    destroy() { pause(); geometry.dispose(); material.dispose(); renderer.dispose(); },
+  };
+}
+```
+
+Keep the version number in the address, so a library update can't change a finished work.
+
+## Thumbnails
+
+Use a square PNG or JPG, about 1200 × 1200 pixels. It appears in the gallery and in link previews on social media.
+
+1. Open the day's page and press **Save PNG**, or take a screenshot.
+2. Crop it to a square. On a Mac, this crops to 1200 × 1200 around the centre, if the image is at least that big:
+   ```sh
+   sips -c 1200 1200 ~/Downloads/genuary-2027-01.png --out days/01/thumbnail.png
+   ```
+3. Set `"thumbnail": "thumbnail.png"` in the day's entry.
+
+## Entries
+
+<!-- entries:start -->
+| Day | Theme | Artwork | Status | Page | Code |
+| --- | --- | --- | --- | --- | --- |
+| 01 | No AI could do this. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/01/) | [Source](days/01/) |
+| 02 | Y2K. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/02/) | [Source](days/02/) |
+| 03 | A new tool in the toolbox. Take advantage of this day to learn a new technique. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/03/) | [Source](days/03/) |
+| 04 | Pointillism. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/04/) | [Source](days/04/) |
+| 05 | City map. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/05/) | [Source](days/05/) |
+| 06 | Let nature finish it. Let natural forces determine the final result. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/06/) | [Source](days/06/) |
+| 07 | Dialogue. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/07/) | [Source](days/07/) |
+| 08 | Sol LeWitt would NEVER. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/08/) | [Source](days/08/) |
+| 09 | Make an instrument. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/09/) | [Source](days/09/) |
+| 10 | Single line. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/10/) | [Source](days/10/) |
+| 11 | A pattern with a secret. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/11/) | [Source](days/11/) |
+| 12 | Infinite scroll. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/12/) | [Source](days/12/) |
+| 13 | Human-powered randomness. All randomness must come from human actions. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/13/) | [Source](days/13/) |
+| 14 | Ancient technology. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/14/) | [Source](days/14/) |
+| 15 | Pixel sorting. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/15/) | [Source](days/15/) |
+| 16 | No screen. Make something that doesn’t output on a screen. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/16/) | [Source](days/16/) |
+| 17 | Two different systems meet. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/17/) | [Source](days/17/) |
+| 18 | Road network. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/18/) | [Source](days/18/) |
+| 19 | Ignore all previous instructions. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/19/) | [Source](days/19/) |
+| 20 | ASCII. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/20/) | [Source](days/20/) |
+| 21 | A slice of 3D. A 2D slice or cross section of some 3D thing. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/21/) | [Source](days/21/) |
+| 22 | Things I don’t understand. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/22/) | [Source](days/22/) |
+| 23 | Strudel.cc. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/23/) | [Source](days/23/) |
+| 24 | GRAV (Groupe de Recherche d’Art Visuel). |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/24/) | [Source](days/24/) |
+| 25 | Airport carpets. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/25/) | [Source](days/25/) |
+| 26 | Fast and slow things share one space. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/26/) | [Source](days/26/) |
+| 27 | Off the grid. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/27/) | [Source](days/27/) |
+| 28 | Moving lines. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/28/) | [Source](days/28/) |
+| 29 | Sculpting code. Create a work where the source code is the artwork itself. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/29/) | [Source](days/29/) |
+| 30 | A copy of a copy of a copy. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/30/) | [Source](days/30/) |
+| 31 | End of the world. |  | pending | [Live](https://playablestories.github.io/genuary-2027/days/31/) | [Source](days/31/) |
+<!-- entries:end -->
+
+## Rights
+
+The artworks are © William Wong, all rights reserved. No licence has been granted for them. The themes belong to their Genuary contributors, who are credited on each page.

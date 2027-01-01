@@ -1,0 +1,19 @@
+{
+  "day": 0,
+  "date": "2027-01-01",
+  "theme": "Example template.",
+  "themeNote": "",
+  "credit": "Genuary",
+  "creditLinks": [{ "label": "Genuary", "url": "https://genuary.art/" }],
+  "themeUrl": "https://genuary.art/themes",
+  "title": "Field study",
+  "description": "A working example of the daily artwork format. It is not one of the 31 entries.",
+  "statement": "Lines follow a field built from a seeded random sequence. The same seed always draws the same field.",
+  "instructions": "Move a pointer or finger to bend the lines. Click or tap for a short tone. Select the artwork, then use the up and down arrow keys to change the density.",
+  "technologies": ["Canvas", "Web Audio API"],
+  "thumbnail": "",
+  "status": "published",
+  "interactive": true,
+  "controls": ["playpause", "restart", "save", "fullscreen", "hide-ui"],
+  "display": { "type": "module", "aspectRatio": "3 / 2", "background": "#ffffff", "fit": "contained" }
+}

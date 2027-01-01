@@ -1,0 +1,687 @@
+[
+  {
+    "day": 1,
+    "date": "2027-01-01",
+    "theme": "No AI could do this.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Matthijs Keuper",
+    "creditLinks": [
+      {
+        "label": "Matthijs Keuper",
+        "url": "https://codeandwood.art/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan1",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 2,
+    "date": "2027-01-02",
+    "theme": "Y2K.",
+    "themeNote": "",
+    "themeLinks": [
+      {
+        "label": "Y2K",
+        "url": "https://en.wikipedia.org/wiki/Year_2000_problem"
+      }
+    ],
+    "credit": "steviep",
+    "creditLinks": [
+      {
+        "label": "steviep",
+        "url": "https://twitter.com/steviepxyz"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan2",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 3,
+    "date": "2027-01-03",
+    "theme": "A new tool in the toolbox.",
+    "themeNote": "Take advantage of this day to learn a new technique.",
+    "themeLinks": [],
+    "credit": "Paolo Curtoni",
+    "creditLinks": [
+      {
+        "label": "Paolo Curtoni",
+        "url": "https://www.paolocurtoni.com"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan3",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 4,
+    "date": "2027-01-04",
+    "theme": "Pointillism.",
+    "themeNote": "",
+    "themeLinks": [
+      {
+        "label": "Pointillism",
+        "url": "https://en.wikipedia.org/wiki/Pointillism"
+      }
+    ],
+    "credit": "Andrea Diotallevi",
+    "creditLinks": [
+      {
+        "label": "Andrea Diotallevi",
+        "url": "https://www.andreadiotalleviart.com/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan4",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 5,
+    "date": "2027-01-05",
+    "theme": "City map.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Jos Vromans",
+    "creditLinks": [
+      {
+        "label": "Jos Vromans",
+        "url": "https://www.josvromans.art"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan5",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 6,
+    "date": "2027-01-06",
+    "theme": "Let nature finish it.",
+    "themeNote": "Let natural forces determine the final result.",
+    "themeLinks": [],
+    "credit": "Manuel Larino",
+    "creditLinks": [
+      {
+        "label": "Manuel Larino",
+        "url": "https://mlarino.com"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan6",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 7,
+    "date": "2027-01-07",
+    "theme": "Dialogue.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Licia He",
+    "creditLinks": [
+      {
+        "label": "Licia He",
+        "url": "https://twitter.com/Licia_He"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan7",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 8,
+    "date": "2027-01-08",
+    "theme": "Sol LeWitt would NEVER.",
+    "themeNote": "",
+    "themeLinks": [
+      {
+        "label": "Sol LeWitt",
+        "url": "https://en.wikipedia.org/wiki/Sol_LeWitt"
+      }
+    ],
+    "credit": "steviep",
+    "creditLinks": [
+      {
+        "label": "steviep",
+        "url": "https://twitter.com/steviepxyz"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan8",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 9,
+    "date": "2027-01-09",
+    "theme": "Make an instrument.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Luis Fraguada",
+    "creditLinks": [
+      {
+        "label": "Luis Fraguada",
+        "url": "https://twitter.com/luisfraguada"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan9",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 10,
+    "date": "2027-01-10",
+    "theme": "Single line.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Jos Vromans",
+    "creditLinks": [
+      {
+        "label": "Jos Vromans",
+        "url": "https://www.josvromans.art"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan10",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 11,
+    "date": "2027-01-11",
+    "theme": "A pattern with a secret.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "P1xelboy",
+    "creditLinks": [
+      {
+        "label": "P1xelboy",
+        "url": "https://linktr.ee/p1x3lboy"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan11",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 12,
+    "date": "2027-01-12",
+    "theme": "Infinite scroll.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Luis Fraguada",
+    "creditLinks": [
+      {
+        "label": "Luis Fraguada",
+        "url": "https://twitter.com/luisfraguada"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan12",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 13,
+    "date": "2027-01-13",
+    "theme": "Human-powered randomness.",
+    "themeNote": "All randomness must come from human actions.",
+    "themeLinks": [],
+    "credit": "Manuel Larino",
+    "creditLinks": [
+      {
+        "label": "Manuel Larino",
+        "url": "https://mlarino.com"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan13",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 14,
+    "date": "2027-01-14",
+    "theme": "Ancient technology.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Licia He",
+    "creditLinks": [
+      {
+        "label": "Licia He",
+        "url": "https://twitter.com/Licia_He"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan14",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 15,
+    "date": "2027-01-15",
+    "theme": "Pixel sorting.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Jos Vromans",
+    "creditLinks": [
+      {
+        "label": "Jos Vromans",
+        "url": "https://www.josvromans.art"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan15",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 16,
+    "date": "2027-01-16",
+    "theme": "No screen.",
+    "themeNote": "Make something that doesn’t output on a screen.",
+    "themeLinks": [],
+    "credit": "Motus Art",
+    "creditLinks": [
+      {
+        "label": "Motus Art",
+        "url": "https://www.instagram.com/motus_art/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan16",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 17,
+    "date": "2027-01-17",
+    "theme": "Two different systems meet.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "P1xelboy",
+    "creditLinks": [
+      {
+        "label": "P1xelboy",
+        "url": "https://linktr.ee/p1x3lboy"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan17",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 18,
+    "date": "2027-01-18",
+    "theme": "Road network.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Jos Vromans",
+    "creditLinks": [
+      {
+        "label": "Jos Vromans",
+        "url": "https://www.josvromans.art"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan18",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 19,
+    "date": "2027-01-19",
+    "theme": "Ignore all previous instructions.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Matthijs Keuper and Dominikus",
+    "creditLinks": [
+      {
+        "label": "Matthijs Keuper",
+        "url": "https://codeandwood.art/"
+      },
+      {
+        "label": "Dominikus",
+        "url": "https://dominikus.art/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan19",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 20,
+    "date": "2027-01-20",
+    "theme": "ASCII.",
+    "themeNote": "",
+    "themeLinks": [
+      {
+        "label": "ASCII",
+        "url": "https://en.wikipedia.org/wiki/ASCII_art"
+      }
+    ],
+    "credit": "Dominikus",
+    "creditLinks": [
+      {
+        "label": "Dominikus",
+        "url": "https://dominikus.art/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan20",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 21,
+    "date": "2027-01-21",
+    "theme": "A slice of 3D.",
+    "themeNote": "A 2D slice or cross section of some 3D thing.",
+    "themeLinks": [],
+    "credit": "Jos Vromans",
+    "creditLinks": [
+      {
+        "label": "Jos Vromans",
+        "url": "https://www.josvromans.art"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan21",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 22,
+    "date": "2027-01-22",
+    "theme": "Things I don’t understand.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Licia He",
+    "creditLinks": [
+      {
+        "label": "Licia He",
+        "url": "https://twitter.com/Licia_He"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan22",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 23,
+    "date": "2027-01-23",
+    "theme": "Strudel.cc.",
+    "themeNote": "",
+    "themeLinks": [
+      {
+        "label": "Strudel.cc",
+        "url": "https://strudel.cc"
+      }
+    ],
+    "credit": "Heeey",
+    "creditLinks": [
+      {
+        "label": "Heeey",
+        "url": "https://heeey.art/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan23",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 24,
+    "date": "2027-01-24",
+    "theme": "GRAV (Groupe de Recherche d’Art Visuel).",
+    "themeNote": "",
+    "themeLinks": [
+      {
+        "label": "GRAV (Groupe de Recherche d’Art Visuel)",
+        "url": "https://en.wikipedia.org/wiki/Groupe_de_Recherche_d%27Art_Visuel"
+      }
+    ],
+    "credit": "Motus Art",
+    "creditLinks": [
+      {
+        "label": "Motus Art",
+        "url": "https://www.instagram.com/motus_art/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan24",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 25,
+    "date": "2027-01-25",
+    "theme": "Airport carpets.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "steviep",
+    "creditLinks": [
+      {
+        "label": "steviep",
+        "url": "https://twitter.com/steviepxyz"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan25",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 26,
+    "date": "2027-01-26",
+    "theme": "Fast and slow things share one space.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "P1xelboy",
+    "creditLinks": [
+      {
+        "label": "P1xelboy",
+        "url": "https://linktr.ee/p1x3lboy"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan26",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 27,
+    "date": "2027-01-27",
+    "theme": "Off the grid.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "steviep",
+    "creditLinks": [
+      {
+        "label": "steviep",
+        "url": "https://twitter.com/steviepxyz"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan27",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 28,
+    "date": "2027-01-28",
+    "theme": "Moving lines.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "Heeey",
+    "creditLinks": [
+      {
+        "label": "Heeey",
+        "url": "https://heeey.art/"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan28",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 29,
+    "date": "2027-01-29",
+    "theme": "Sculpting code.",
+    "themeNote": "Create a work where the source code is the artwork itself.",
+    "themeLinks": [],
+    "credit": "Paolo Curtoni",
+    "creditLinks": [
+      {
+        "label": "Paolo Curtoni",
+        "url": "https://www.paolocurtoni.com"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan29",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 30,
+    "date": "2027-01-30",
+    "theme": "A copy of a copy of a copy.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "steviep",
+    "creditLinks": [
+      {
+        "label": "steviep",
+        "url": "https://twitter.com/steviepxyz"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan30",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  },
+  {
+    "day": 31,
+    "date": "2027-01-31",
+    "theme": "End of the world.",
+    "themeNote": "",
+    "themeLinks": [],
+    "credit": "steviep",
+    "creditLinks": [
+      {
+        "label": "steviep",
+        "url": "https://twitter.com/steviepxyz"
+      }
+    ],
+    "themeUrl": "https://genuary.art/themes#jan31",
+    "title": "",
+    "description": "",
+    "technologies": [],
+    "thumbnail": "",
+    "status": "pending",
+    "interactive": false
+  }
+]
