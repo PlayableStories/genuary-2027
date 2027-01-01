@@ -222,10 +222,12 @@ html:has(.day-nav) { scroll-padding-bottom: 5rem; }
 /* ------------------------------------------ fullscreen and hidden interface */
 
 .stage-wrap:fullscreen { justify-content: center; padding: 0; background: var(--stage-background, var(--paper)); }
-.stage-wrap:fullscreen .stage:not(.stage--media) { width: min(100vw, calc((100vh - var(--controls)) * var(--ratio))); }
-.stage-wrap--full-bleed:fullscreen .stage:not(.stage--media) { width: 100%; height: calc(100vh - var(--controls)); }
-.stage-wrap:fullscreen .stage--media { max-height: calc(100vh - var(--controls)); overflow: auto; }
-.stage-wrap:fullscreen .controls { width: 100%; background: var(--paper); }
+/* The bar floats over the artwork, which keeps the whole screen. */
+.stage-wrap:fullscreen .stage:not(.stage--media) { width: min(100vw, calc(100vh * var(--ratio))); }
+.stage-wrap--full-bleed:fullscreen .stage:not(.stage--media) { width: 100%; height: 100vh; }
+/* Videos have their own controls at the bottom, so the bar stays below them. */
+.stage-wrap:fullscreen .stage--media { max-height: calc(100vh - 2 * var(--controls)); overflow: auto; }
+.stage-wrap:fullscreen .controls { position: fixed; inset: auto 0 0; background: rgb(243 243 241 / 0.7); }
 
 .ui-hidden.entry { padding-bottom: 0; }
 .ui-hidden .stage-wrap:fullscreen { --controls: 0rem; }
@@ -234,7 +236,7 @@ html:has(.day-nav) { scroll-padding-bottom: 5rem; }
 .ui-hidden .stage-wrap { min-height: 100vh; min-height: 100svh; justify-content: center; padding: 0; }
 .ui-hidden .stage:not(.stage--media) { width: min(100%, calc(100vh * var(--ratio))); width: min(100%, calc(100svh * var(--ratio))); }
 .ui-hidden .stage-wrap--full-bleed .stage:not(.stage--media) { width: 100%; height: 100vh; height: 100svh; }
-.ui-hidden .controls { position: fixed; right: 0.75rem; bottom: 0.75rem; width: auto !important; min-height: 0; background: none !important; }
+.ui-hidden .stage-wrap .controls { position: fixed; inset: auto 0.75rem 0.75rem auto; min-height: 0; background: none; }
 .ui-hidden .controls button { padding: 0 0.9rem; background: var(--paper); opacity: 0.75; transition: opacity 180ms; }
 .ui-hidden .controls button:hover, .ui-hidden .controls button:focus-visible { opacity: 1; }
 

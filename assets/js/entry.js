@@ -211,8 +211,16 @@ function buildControls(supported) {
   // iPhones can't make a page element fullscreen, so the button is left out there.
   if (document.fullscreenEnabled) {
     supported.fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : wrap.requestFullscreen());
+    // Fullscreen opens with the interface hidden, and leaving it puts things back.
+    let hiddenBefore = false;
     document.addEventListener('fullscreenchange', () => {
-      setLabel('fullscreen', document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen');
+      const entered = Boolean(document.fullscreenElement);
+      setLabel('fullscreen', entered ? 'Exit fullscreen' : 'Fullscreen');
+      const toggle = controls.querySelector('[data-control="hide-ui"]');
+      if (!toggle) return; // Without "Show interface", hiding would leave no way back.
+      if (entered) hiddenBefore = document.body.classList.contains('ui-hidden');
+      setInterfaceHidden(entered || hiddenBefore);
+      if (entered) toggle.focus({ preventScroll: true }); // The pressed button is now hidden.
     });
   }
   supported['hide-ui'] = () => setInterfaceHidden(!document.body.classList.contains('ui-hidden'));

@@ -63,7 +63,7 @@ Every entry has `day`, `date`, `theme`, `credit`, `themeUrl`, `title`, `descript
 - `instructions`: how to interact with the work.
 - `thumbnailAlt`: describes the thumbnail for people who can't see it.
 - `seed`: a number that fixes the first version visitors see.
-- `controls`: limits the buttons shown. Choose from `playpause`, `restart`, `save`, `fullscreen` and `hide-ui`. Without it, every button the work supports appears. Use `[]` for none.
+- `controls`: limits the buttons shown. Choose from `playpause`, `restart`, `save`, `fullscreen` and `hide-ui`. Without it, every button the work supports appears. Use `[]` for none. Fullscreen opens with the interface hidden, as long as `hide-ui` is available.
 - `display`: how the work is shown.
 
 ```json
