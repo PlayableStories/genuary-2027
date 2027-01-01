@@ -94,7 +94,7 @@ Every entry has `day`, `date`, `theme`, `credit`, `themeUrl`, `title`, `descript
 
 The artwork is square unless you set `display.aspectRatio`, for example to `"16 / 9"` or `"9 / 16"`. It has no fixed pixel size: it grows to the largest size that fits the window with its controls and the bottom bar, and `sketch.js` receives the result as `width` and `height`. A square is about 764 pixels wide in a 1440 × 900 window and 343 on a 375-pixel-wide phone. Save PNG uses the screen's density, up to twice those sizes.
 
-Until a day is published, its page shows `assets/images/placeholders/01.png` (numbered by day, 1200 × 1200). Setting the status to `published` replaces it with the artwork.
+Until a day is published, its page shows a labelled placeholder: a small generative sketch of the day number, from `assets/js/placeholder.js`. Setting the status to `published` replaces it with the artwork.
 
 ## Writing a sketch
 

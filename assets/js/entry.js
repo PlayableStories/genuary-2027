@@ -10,8 +10,16 @@ const announcer = document.querySelector('#announcer');
 const params = new URLSearchParams(location.search);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const published = config.status === 'published';
-// Unfinished work stays hidden unless you add ?preview to the address.
-const active = published || params.has('preview');
+// Unfinished days show a placeholder sketch unless you add ?preview to the address.
+const placeholder = !published && !params.has('preview');
+if (placeholder) {
+  Object.assign(config, { interactive: false, controls: ['playpause'], seed: config.day });
+  config.display = { type: 'module', src: config.placeholder };
+  params.delete('seed');
+  stage.className = 'stage stage--module';
+  stage.setAttribute('role', 'img');
+  stage.setAttribute('aria-label', `Animated placeholder for ${config.label.toLowerCase()}. The artwork is not finished yet.`);
+}
 
 const announce = (message) => { announcer.textContent = message; };
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
@@ -76,6 +84,7 @@ async function mountModule(seed) {
     seed,
     random: createRandom(seed),
     createRandom,
+    day: config.day,
     reducedMotion,
     signal: cleanup.signal,
     announce,
@@ -224,15 +233,13 @@ function buildControls(supported) {
 
 // --------------------------------------------------------------------- start
 
-if (active) {
-  if (config.interactive && config.display.type === 'module') {
-    stage.tabIndex = 0;
-    stage.setAttribute('role', 'application');
-    stage.setAttribute('aria-label', `${config.title}, interactive artwork`);
-  }
-  const start = { module: startModule, iframe: startIframe, media: startMedia }[config.display.type];
-  Promise.resolve().then(start).then(buildControls).catch(showError);
-  addEventListener('pagehide', (event) => {
-    if (!event.persisted && config.display.type === 'module') unmount();
-  });
+if (config.interactive && config.display.type === 'module') {
+  stage.tabIndex = 0;
+  stage.setAttribute('role', 'application');
+  stage.setAttribute('aria-label', `${config.title}, interactive artwork`);
 }
+const start = { module: startModule, iframe: startIframe, media: startMedia }[config.display.type];
+Promise.resolve().then(start).then(buildControls).catch(showError);
+addEventListener('pagehide', (event) => {
+  if (!event.persisted && config.display.type === 'module') unmount();
+});

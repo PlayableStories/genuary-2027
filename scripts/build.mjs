@@ -214,6 +214,8 @@ function entryPage(site, entry, { root, path, label, number, nav, noindex }) {
     interactive: Boolean(entry.interactive),
     controls: entry.controls || null,
     seed: entry.seed ?? null,
+    day: entry.day,
+    placeholder: published ? null : `${root}assets/js/placeholder.js`,
     display: {
       type: display.type,
       src: display.src || (display.type === 'iframe' ? 'artwork.html' : 'sketch.js'),
@@ -222,16 +224,14 @@ function entryPage(site, entry, { root, path, label, number, nav, noindex }) {
     },
   };
 
-  // Unfinished days show a picture where the artwork will go. ?preview replaces it.
-  const placeholder = published ? ''
-    : `<img class="placeholder" src="${root}assets/images/placeholders/${number}.png" width="1200" height="1200" alt="Placeholder for ${esc(label.toLowerCase())}. The artwork is not finished yet.">`;
   const stageStyle = [`--ratio: ${Number(ratio.toFixed(5))}`, display.background && `--stage-background: ${display.background}`]
     .filter(Boolean).join('; ');
   const stage = `<section class="stage-wrap stage-wrap--${display.fit}" id="stage-wrap" aria-label="Artwork" style="${esc(stageStyle)}">
-<div class="stage stage--${display.type}" id="stage">${placeholder}</div>
+<div class="stage stage--${display.type}" id="stage"></div>
 <div class="controls" id="controls" role="group" aria-label="Artwork controls" hidden></div>
 <p class="visually-hidden" id="announcer" role="status"></p>${published && entry.thumbnail ? `
-<noscript><img class="fallback" src="${esc(entry.thumbnail)}" alt="${esc(defaultAlt(entry))}"></noscript>` : ''}
+<noscript><img class="fallback" src="${esc(entry.thumbnail)}" alt="${esc(defaultAlt(entry))}"></noscript>` : ''}${published ? '' : `
+<noscript><p>The artwork for this day is not finished yet.</p></noscript>`}
 </section>`;
 
   const themeText = `${esc(entry.theme)}${entry.themeNote ? ` ${esc(entry.themeNote)}` : ''}`;
