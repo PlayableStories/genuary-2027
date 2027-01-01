@@ -1,0 +1,10 @@
+{
+  "title": "Genuary 2027",
+  "artist": "William Wong",
+  "intro": "Thirty-one days of creative coding. One theme a day, one artwork a day, made in code through January 2027.",
+  "url": "https://playablestories.github.io/genuary-2027/",
+  "repo": "https://github.com/PlayableStories/genuary-2027",
+  "branch": "main",
+  "genuary": "https://genuary.art/",
+  "defaultImage": "assets/images/og-default.png"
+}

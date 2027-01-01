@@ -1,0 +1,9 @@
+#!/bin/sh
+# Rebuilds the generated pages and includes them in the commit.
+# Turn it on once per clone: git config core.hooksPath .githooks
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: Node.js was not found, so the pages could not be rebuilt." >&2
+  exit 1
+fi
+node scripts/build.mjs || exit 1
+git add index.html README.md templates/entry/index.html days/*/index.html
