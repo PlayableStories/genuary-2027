@@ -98,6 +98,29 @@ The artwork has a 16:9 frame unless you set `display.aspectRatio`, for example t
 
 Until a day is published, its page shows a labelled placeholder: a 1920 × 1080 generative sketch of the day number, from `assets/js/placeholder.js`. Setting the status to `published` replaces it with the artwork.
 
+## Choosing a tool
+
+You can use almost anything that runs in a browser, and each day can use something different.
+
+| Tool | Good for |
+| --- | --- |
+| Canvas 2D (built in) | Drawing, patterns, pixels |
+| [p5.js](https://p5js.org/) | Quick sketches, beginner-friendly |
+| [Three.js](https://threejs.org/) | 3D scenes |
+| GLSL / WebGL | Shaders, rich animated textures |
+| SVG | Crisp line work, plotter files |
+| Web Audio API | Sound and instruments |
+| [Strudel](https://strudel.cc/) | Live-coded music |
+| Photos or video | Work made away from the screen |
+
+There are three ways to add a work, set by `display.type` in [Entry details](#entry-details):
+
+- **`sketch.js`** is the usual way. Canvas, p5.js, Three.js, shaders, SVG and audio all fit here.
+- **`artwork.html`** is a complete web page of your own. It suits Strudel, existing projects and web exports from other tools.
+- **Images or video** are listed in `data/entries.json` and need no code.
+
+Load libraries from a web address inside the day's sketch, as the examples below do, so there is nothing to install. If a tool needs a build step, such as React or TypeScript, build it first and put the finished files in the day's folder.
+
 ## Writing a sketch
 
 `sketch.js` exports one function. It can be `async`. It receives:
@@ -108,12 +131,52 @@ Until a day is published, its page shows a labelled placeholder: a 1920 × 1080 
 - `signal`: pass it to `addEventListener` and the listener is removed for you.
 - `announce(text)`: tells screen reader users about a change.
 
-It returns an object with any of these. A button only appears if its function exists:
+It returns an object with any of these, all optional:
 
-- `play()` and `pause()`: Play/Pause.
-- `snapshot()`: Save PNG. Return a canvas or an image `Blob`.
+- `play()` and `pause()`: start and stop the animation.
+- `snapshot()`: return the canvas, or an image `Blob`, to save.
 - `resize({ width, height, pixelRatio })`: called when the space changes.
 - `destroy()`: stop loops and free resources. Called before a restart.
+
+### Buttons
+
+The page draws the buttons under the artwork. It decides which to show from what your sketch returns:
+
+| Button | Appears | When pressed |
+| --- | --- | --- |
+| Regenerate | Always | Runs `create()` again with a new seed |
+| Play/Pause | If you return both `play` and `pause` | Calls `pause()` or `play()` |
+| Save PNG | If you return `snapshot` | Downloads the picture as a PNG |
+| Fullscreen | If the browser allows it (iPhones don't) | Fills the screen |
+| Hide interface | Always | Leaves only the artwork |
+
+This small sketch gets Regenerate and Save PNG:
+
+```js
+export default function create({ container, width, height, random }) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  container.append(canvas);
+
+  const ctx = canvas.getContext('2d');
+  for (let i = 0; i < 200; i += 1) {
+    ctx.fillRect(random() * width, random() * height, 8, 8);
+  }
+
+  return { snapshot: () => canvas };
+}
+```
+
+Use the `random()` you are given instead of `Math.random()`. Each press of Regenerate then makes a new version and puts its seed in the page address, such as `?seed=42`, so anyone with that link gets the same random numbers. Without any randomness, Regenerate just restarts the sketch.
+
+To show fewer buttons, list the ones you want in the day's `controls`. Regenerate is called `restart` there:
+
+```json
+"controls": ["save", "fullscreen", "hide-ui"]
+```
+
+### Sound
 
 Start audio only from a click, tap or key press, as the example does.
 
