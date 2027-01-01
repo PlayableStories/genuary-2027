@@ -1,16 +1,19 @@
-// Local preview: `node scripts/serve.mjs [port]`.
+// Local preview: `node scripts/serve.mjs [port] [--lan]`.
+// --lan also lets phones and other devices on the same network open it.
 // Serves the site under /genuary-2027/, the same path GitHub Pages uses, and
 // rebuilds the pages when the metadata changes. Refresh the browser to see edits.
 
 import { createServer } from 'http';
 import { createReadStream, statSync, watch } from 'fs';
+import { networkInterfaces } from 'os';
 import { dirname, extname, join, resolve, sep } from 'path';
 import { fileURLToPath } from 'url';
 import { build } from './build.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/genuary-2027/';
-const PORT = Number(process.argv[2]) || 8027;
+const LAN = process.argv.includes('--lan');
+const PORT = Number(process.argv.slice(2).find((arg) => /^\d+$/.test(arg))) || 8027;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -96,8 +99,15 @@ for (const dir of ['data', 'templates/entry']) {
     timer = setTimeout(rebuild, 100);
   });
 }
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, LAN ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`Gallery:  http://localhost:${PORT}${BASE}`);
   console.log(`A day:    http://localhost:${PORT}${BASE}days/01/?preview`);
   console.log(`Template: http://localhost:${PORT}${BASE}templates/entry/`);
+  if (!LAN) return;
+  for (const address of Object.values(networkInterfaces()).flat()) {
+    // Node 18.0 to 18.3 reported the family as a number.
+    if ((address.family === 'IPv4' || address.family === 4) && !address.internal) {
+      console.log(`On a phone on the same Wi-Fi: http://${address.address}:${PORT}${BASE}`);
+    }
+  }
 });

@@ -36,6 +36,8 @@ node scripts/serve.mjs
 
 Then open http://localhost:8027/genuary-2027/. The preview rebuilds pages when you save `entries.json`.
 
+To test on a phone, start it with `node scripts/serve.mjs --lan` and open the address it prints, with the phone on the same Wi-Fi. Anyone on that network can open the preview while it runs.
+
 `node scripts/build.mjs` builds once and reports mistakes such as a missing thumbnail. The commit hook runs it for you, and GitHub runs it again before deploying. Don't edit any `index.html` by hand, because the build replaces it.
 
 ## Structure
