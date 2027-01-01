@@ -13,10 +13,12 @@ const published = config.status === 'published';
 // Unfinished days show a placeholder sketch unless you add ?preview to the address.
 const placeholder = !published && !params.has('preview');
 if (placeholder) {
-  Object.assign(config, { interactive: false, controls: ['playpause'], seed: config.day });
+  Object.assign(config, { interactive: false, controls: ['playpause', 'fullscreen', 'hide-ui'], seed: config.day });
   config.display = { type: 'module', src: config.placeholder };
   params.delete('seed');
   stage.className = 'stage stage--module';
+  wrap.className = 'stage-wrap stage-wrap--contained';
+  wrap.style.cssText = '--ratio: 1.77778; --stage-background: #e5e5e2';
   stage.setAttribute('role', 'img');
   stage.setAttribute('aria-label', `Animated placeholder for ${config.label.toLowerCase()}. The artwork is not finished yet.`);
 }

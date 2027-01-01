@@ -37,7 +37,7 @@ function longDate(date) {
 
 // "16 / 9", "16:9", 1.5 → a number the stylesheet can use for sizing.
 function parseRatio(value) {
-  if (value === undefined) return 1;
+  if (value === undefined) return 16 / 9;
   const parts = String(value).split(/[/:]/).map(Number);
   const ratio = parts.length === 2 ? parts[0] / parts[1] : parts[0];
   return parts.length <= 2 && Number.isFinite(ratio) && ratio > 0 ? ratio : null;

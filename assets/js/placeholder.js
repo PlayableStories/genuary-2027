@@ -1,9 +1,34 @@
 // The stand-in shown on every unfinished day: the day number as a moving
 // halftone. The day is the seed, so each one has its own angle and rhythm.
+// It is always drawn at 1920 x 1080 and scaled to fit its 16:9 frame.
 // It is black and grey and labelled, so nobody takes it for the artwork.
 
-export default function create({ container, width, height, pixelRatio, random, day, signal }) {
+const width = 1920;
+const height = 1080;
+
+const cell = height / 54;
+const LEVELS = 48;
+const MAX_RADIUS = cell * 0.56;
+
+// Dots are stamped from ready-made circles instead of drawing thousands of arcs
+// in every frame.
+function makeStamps() {
+  return Array.from({ length: LEVELS }, (_, level) => {
+    const radius = ((level + 1) / LEVELS) * MAX_RADIUS;
+    const stamp = document.createElement('canvas');
+    stamp.width = stamp.height = Math.ceil(radius * 2) + 2;
+    const s = stamp.getContext('2d');
+    s.fillStyle = '#0b0b0b';
+    s.arc(stamp.width / 2, stamp.width / 2, radius, 0, Math.PI * 2);
+    s.fill();
+    return stamp;
+  });
+}
+
+export default function create({ container, random, day, signal }) {
   const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext('2d');
   const label = document.createElement('p');
   label.className = 'placeholder-label';
@@ -18,8 +43,8 @@ export default function create({ container, width, height, pixelRatio, random, d
     phase: random() * Math.PI * 2,
   }));
   const pointer = { x: 0, y: 0, strength: 0, target: 0 };
+  const stamps = makeStamps();
   let dots = [];
-  let cell = 10;
   let time = random() * 100;
   let previous = 0;
   let frame = 0;
@@ -35,13 +60,12 @@ export default function create({ container, width, height, pixelRatio, random, d
     const box = m.measureText(text);
     const inkWidth = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
     const inkHeight = box.actualBoundingBoxAscent + box.actualBoundingBoxDescent;
-    const scale = Math.min((width * 0.78) / inkWidth, (height * 0.64) / inkHeight);
+    const scale = Math.min((width * 0.78) / inkWidth, (height * 0.7) / inkHeight);
     m.setTransform(scale, 0, 0, scale, width / 2, height / 2);
     m.fillText(text, (box.actualBoundingBoxLeft - box.actualBoundingBoxRight) / 2,
       (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
     const pixels = m.getImageData(0, 0, width, height).data;
 
-    cell = Math.max(5, Math.min(width, height) / 58);
     const reach = Math.ceil(Math.hypot(width, height) / 2 / cell) + 1;
     const cos = Math.cos(angle) * cell;
     const sin = Math.sin(angle) * cell;
@@ -60,26 +84,23 @@ export default function create({ container, width, height, pixelRatio, random, d
   }
 
   function draw() {
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.fillStyle = '#e5e5e2';
     ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = '#0b0b0b';
-    ctx.beginPath();
     const size = Math.min(width, height);
     for (const dot of dots) {
       let wave = 0;
       for (const w of waves) wave += Math.sin((dot.x / size) * w.x + (dot.y / size) * w.y + time * w.speed + w.phase);
-      const level = wave / 6 + 0.5; // 0 to 1
-      let radius = dot.inside ? 0.38 + level * 0.14 : 0.04 + level * 0.13;
+      const swell = wave / 6 + 0.5; // 0 to 1
+      let radius = dot.inside ? 0.38 + swell * 0.14 : 0.04 + swell * 0.13;
       if (pointer.strength > 0.01) {
         const distance = Math.hypot(dot.x - pointer.x, dot.y - pointer.y) / size;
         const near = Math.exp(-distance * distance * 60) * pointer.strength;
         radius += (dot.inside ? -0.22 : 0.16) * near;
       }
-      ctx.moveTo(dot.x + radius * cell, dot.y);
-      ctx.arc(dot.x, dot.y, radius * cell, 0, Math.PI * 2);
+      const level = Math.round((radius * cell / MAX_RADIUS) * LEVELS) - 1;
+      const stamp = stamps[Math.max(0, Math.min(LEVELS - 1, level))];
+      ctx.drawImage(stamp, dot.x - stamp.width / 2, dot.y - stamp.width / 2);
     }
-    ctx.fill();
   }
 
   function tick(now) {
@@ -99,26 +120,17 @@ export default function create({ container, width, height, pixelRatio, random, d
     cancelAnimationFrame(frame);
     frame = 0;
   }
-  function resize(size) {
-    ({ width, height, pixelRatio } = size);
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    layout();
-    draw();
-  }
-
   canvas.style.touchAction = 'pan-y';
   canvas.addEventListener('pointermove', (event) => {
     const box = canvas.getBoundingClientRect();
-    pointer.x = event.clientX - box.left;
-    pointer.y = event.clientY - box.top;
+    pointer.x = ((event.clientX - box.left) / box.width) * width;
+    pointer.y = ((event.clientY - box.top) / box.height) * height;
     pointer.target = 1;
   }, { signal });
   canvas.addEventListener('pointerleave', () => { pointer.target = 0; }, { signal });
 
-  resize({ width, height, pixelRatio });
+  layout();
+  draw();
   play();
-  return { play, pause, resize, destroy: pause };
+  return { play, pause, destroy: pause };
 }

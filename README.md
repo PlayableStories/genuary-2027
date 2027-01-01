@@ -92,9 +92,9 @@ Every entry has `day`, `date`, `theme`, `credit`, `themeUrl`, `title`, `descript
 
 ### Artwork size
 
-The artwork is square unless you set `display.aspectRatio`, for example to `"16 / 9"` or `"9 / 16"`. It has no fixed pixel size: it grows to the largest size that fits the window with its controls and the bottom bar, and `sketch.js` receives the result as `width` and `height`. A square is about 764 pixels wide in a 1440 × 900 window and 343 on a 375-pixel-wide phone. Save PNG uses the screen's density, up to twice those sizes.
+The artwork has a 16:9 frame unless you set `display.aspectRatio`, for example to `"1 / 1"` or `"9 / 16"`. It has no fixed pixel size: it grows to the largest size that fits the window with its controls and the bottom bar, and `sketch.js` receives the result as `width` and `height`. A 16:9 work is about 1354 × 761 in a 1440 × 900 window and 343 × 193 on a 375-pixel-wide phone. Save PNG uses the screen's density, up to twice those sizes.
 
-Until a day is published, its page shows a labelled placeholder: a small generative sketch of the day number, from `assets/js/placeholder.js`. Setting the status to `published` replaces it with the artwork.
+Until a day is published, its page shows a labelled placeholder: a 1920 × 1080 generative sketch of the day number, from `assets/js/placeholder.js`. Setting the status to `published` replaces it with the artwork.
 
 ## Writing a sketch
 
