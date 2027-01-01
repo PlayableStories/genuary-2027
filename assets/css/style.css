@@ -224,6 +224,7 @@ html:has(.day-nav) { scroll-padding-bottom: 5rem; }
 .stage-wrap:fullscreen .controls { width: 100%; background: var(--paper); }
 
 .ui-hidden.entry { padding-bottom: 0; }
+.ui-hidden .stage-wrap:fullscreen { --controls: 0rem; }
 .ui-hidden .entry-bar, .ui-hidden .info, .ui-hidden .day-nav,
 .ui-hidden .controls button:not([data-control="hide-ui"]) { display: none; }
 .ui-hidden .stage-wrap { min-height: 100vh; min-height: 100svh; justify-content: center; padding: 0; }

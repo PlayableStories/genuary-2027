@@ -17,7 +17,7 @@ These steps use day 1. You only touch that day's folder and its entry in `data/e
    ```
 3. Open http://localhost:8027/genuary-2027/days/01/?preview and refresh as you work. `?preview` shows work that isn't published yet.
 4. Put images, sounds and other files in `days/01/assets/`.
-5. Save a square thumbnail as `days/01/thumbnail.png` ([how](#thumbnails)).
+5. Save a thumbnail as `days/01/thumbnail.png` ([how](#thumbnails)).
 6. Fill in the day's entry in `data/entries.json` and set its `status` to `published`.
 7. Commit and push to `main`. The homepage, the day's page and the table below update themselves.
 
@@ -92,7 +92,7 @@ Every entry has `day`, `date`, `theme`, `credit`, `themeUrl`, `title`, `descript
 
 ### Artwork size
 
-The artwork is square unless you set `display.aspectRatio`. It has no fixed pixel size: it grows to the largest size that fits the window with its controls and the bottom bar, and `sketch.js` receives the result as `width` and `height`. A square is about 764 pixels wide in a 1440 × 900 window and 343 on a 375-pixel-wide phone. Save PNG uses the screen's density, up to twice those sizes.
+The artwork is square unless you set `display.aspectRatio`, for example to `"16 / 9"` or `"9 / 16"`. It has no fixed pixel size: it grows to the largest size that fits the window with its controls and the bottom bar, and `sketch.js` receives the result as `width` and `height`. A square is about 764 pixels wide in a 1440 × 900 window and 343 on a 375-pixel-wide phone. Save PNG uses the screen's density, up to twice those sizes.
 
 Until a day is published, its page shows `assets/images/placeholders/01.png` (numbered by day, 1200 × 1200). Setting the status to `published` replaces it with the artwork.
 
@@ -189,14 +189,13 @@ Keep the version number in the address, so a library update can't change a finis
 
 ## Thumbnails
 
-Use a square PNG or JPG, about 1200 × 1200 pixels. It appears in the gallery and in link previews on social media.
+Use the artwork's own PNG or JPG in any shape. The gallery crops it to a square around the centre, and the file itself stays as it is. It is also used for link previews on social media.
 
 1. Open the day's page and press **Save PNG**, or take a screenshot.
-2. Crop it to a square. On a Mac, this crops to 1200 × 1200 around the centre, if the image is at least that big:
-   ```sh
-   sips -c 1200 1200 ~/Downloads/genuary-2027-01.png --out days/01/thumbnail.png
-   ```
+2. Save the file as `days/01/thumbnail.png`.
 3. Set `"thumbnail": "thumbnail.png"` in the day's entry.
+
+Aim for at least 800 pixels on the shorter side. If the centre isn't the best part, crop the picture to a square yourself first.
 
 ## Entries
 
