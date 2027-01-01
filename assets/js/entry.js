@@ -192,6 +192,8 @@ function setLabel(name, text) {
 function setInterfaceHidden(hidden) {
   document.body.classList.toggle('ui-hidden', hidden);
   setLabel('hide-ui', hidden ? 'Show interface' : 'Hide interface');
+  // The text above the artwork has just come back, so return to the artwork.
+  if (!hidden) wrap.scrollIntoView({ block: 'end' });
 }
 
 function buildControls(supported) {
@@ -204,7 +206,7 @@ function buildControls(supported) {
   }
   supported['hide-ui'] = () => setInterfaceHidden(!document.body.classList.contains('ui-hidden'));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setInterfaceHidden(false);
+    if (event.key === 'Escape' && document.body.classList.contains('ui-hidden')) setInterfaceHidden(false);
   });
 
   const allowed = config.controls || Object.keys(LABELS);
@@ -223,7 +225,6 @@ function buildControls(supported) {
 // --------------------------------------------------------------------- start
 
 if (active) {
-  wrap.hidden = false;
   if (config.interactive && config.display.type === 'module') {
     stage.tabIndex = 0;
     stage.setAttribute('role', 'application');

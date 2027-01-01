@@ -222,10 +222,13 @@ function entryPage(site, entry, { root, path, label, number, nav, noindex }) {
     },
   };
 
+  // Unfinished days show a picture where the artwork will go. ?preview replaces it.
+  const placeholder = published ? ''
+    : `<img class="placeholder" src="${root}assets/images/placeholders/${number}.png" width="1200" height="1200" alt="Placeholder for ${esc(label.toLowerCase())}. The artwork is not finished yet.">`;
   const stageStyle = [`--ratio: ${Number(ratio.toFixed(5))}`, display.background && `--stage-background: ${display.background}`]
     .filter(Boolean).join('; ');
-  const stage = `<section class="stage-wrap stage-wrap--${display.fit}" id="stage-wrap" aria-label="Artwork" style="${esc(stageStyle)}"${published ? '' : ' hidden'}>
-<div class="stage stage--${display.type}" id="stage"></div>
+  const stage = `<section class="stage-wrap stage-wrap--${display.fit}" id="stage-wrap" aria-label="Artwork" style="${esc(stageStyle)}">
+<div class="stage stage--${display.type}" id="stage">${placeholder}</div>
 <div class="controls" id="controls" role="group" aria-label="Artwork controls" hidden></div>
 <p class="visually-hidden" id="announcer" role="status"></p>${published && entry.thumbnail ? `
 <noscript><img class="fallback" src="${esc(entry.thumbnail)}" alt="${esc(defaultAlt(entry))}"></noscript>` : ''}
@@ -273,8 +276,8 @@ ${head({
 <p>${esc(label)}${nav ? ` / ${MONTH_DAYS}` : ''}</p>
 </header>
 <main id="content" tabindex="-1">
-${stage}
 ${info}
+${stage}
 </main>
 ${nav || ''}
 <script type="application/json" id="entry-data">${jsonForHtml(config)}</script>
